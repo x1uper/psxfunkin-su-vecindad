@@ -38,6 +38,7 @@ static const u8 note_anims[4][3] = {
 //Stage definitions
 #include "stages/dummy.h"
 #include "stages/week1.h"
+#include "stages/vecindad.h"
 
 static const StageDef stage_defs[StageId_Max] = {
 	#include "stagedef_disc1.h"
@@ -956,12 +957,23 @@ static void Stage_LoadNotesPos(void)
 	for (u8 i = 0; i < 8; i++)
 	stage.note_y[i] = FIXED_DEC(NOTE_SIZE - SCREEN_HEIGHT2, 1);
 }
+static void Stage_AddVariants(Character *character, const char * const *paths)
+{
+	if (character == NULL)
+		return;
+	for (u8 i = 0; i < 3 && paths[i] != NULL; i++)
+		Character_AddVariant(character, paths[i]);
+}
+
 static void Stage_LoadPlayer(void)
 {
 	//Load player character
 	Character_Free(stage.player);
 	if (stage.stage_def->pchar.path != NULL)
+	{
 		stage.player = CharacterData_New(stage.player, stage.stage_def->pchar.path, stage.stage_def->pchar.x, stage.stage_def->pchar.y);
+		Stage_AddVariants(stage.player, stage.stage_def->variants[1]);
+	}
 	else
 		stage.player = NULL;
 }
@@ -971,7 +983,10 @@ static void Stage_LoadOpponent(void)
 	//Load opponent character
 	Character_Free(stage.opponent);
 	if (stage.stage_def->ochar.path != NULL)
+	{
 		stage.opponent = CharacterData_New(stage.opponent, stage.stage_def->ochar.path, stage.stage_def->ochar.x, stage.stage_def->ochar.y);
+		Stage_AddVariants(stage.opponent, stage.stage_def->variants[0]);
+	}
 	else
 		stage.opponent = NULL;
 }
@@ -981,7 +996,10 @@ static void Stage_LoadGirlfriend(void)
 	//Load girlfriend character
 	Character_Free(stage.gf);
 	if (stage.stage_def->gchar.path != NULL)
+	{
 		stage.gf = CharacterData_New(stage.gf, stage.stage_def->gchar.path, stage.stage_def->gchar.x, stage.stage_def->gchar.y);
+		Stage_AddVariants(stage.gf, stage.stage_def->variants[2]);
+	}
 	else
 		stage.gf = NULL;
 }

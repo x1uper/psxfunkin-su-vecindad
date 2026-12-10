@@ -148,6 +148,14 @@ typedef struct
 	Animation* char_animations;
 
 	Speaker speaker;
+
+	//Variants (index 0 is the original files)
+	#define CHAR_MAX_VARIANTS 4
+	IO_Data v_chr[CHAR_MAX_VARIANTS];
+	IO_Data v_arc[CHAR_MAX_VARIANTS];
+	IO_Data *v_arcptr[CHAR_MAX_VARIANTS];
+	u8 v_count, v_cur;
+	boolean hidden;
 } CharacterData;
 
 //Character data functions
@@ -211,7 +219,8 @@ static void CharacterData_Tick(Character *character)
 	
 	//Animate and draw character
 	Animatable_Animate(&character->animatable, (void*)this, CharacterData_SetFrame);
-	Character_Draw(character, &this->tex, &this->char_frames[this->frame]); 
+	if (!this->hidden)
+		Character_Draw(character, &this->tex, &this->char_frames[this->frame]);
 
 	//Tick speakers
 	if (character->flags & CHAR_FLAGS_GF_DANCE)	
@@ -239,10 +248,13 @@ static void CharacterData_Free(Character *character)
 {
 	CharacterData *this = (CharacterData*)character;
 	
-	//Free art
-	Mem_Free(this->arc_ptr);
-	Mem_Free(this->arc_main);
-	Mem_Free(this->chr_file);
+	//Free art (original files and every variant)
+	for (u8 i = 0; i < this->v_count; i++)
+	{
+		Mem_Free(this->v_arcptr[i]);
+		Mem_Free(this->v_arc[i]);
+		Mem_Free(this->v_chr[i]);
+	}
 }
 
 Character *CharacterData_New(Character* character, const char* chr_path, fixed_t x, fixed_t y)
@@ -307,5 +319,78 @@ Character *CharacterData_New(Character* character, const char* chr_path, fixed_t
 	if (character->flags & CHAR_FLAGS_GF_DANCE)
 		Speaker_Init(&this->speaker);
 	
+
+	//Initialize variants (0 = original files)
+	this->v_chr[0] = this->chr_file;
+	this->v_arc[0] = this->arc_main;
+	this->v_arcptr[0] = this->arc_ptr;
+	this->v_count = 1;
+	this->v_cur = 0;
+	this->hidden = false;
+	
 	return (Character*)this;
+}
+
+u8 Character_AddVariant(Character *character, const char *chr_path)
+{
+	CharacterData *this = (CharacterData*)character;
+	if (character == NULL || this->v_count >= CHAR_MAX_VARIANTS)
+		return 0;
+
+	u8 n = this->v_count;
+
+	//Read the variant files now (while loading the stage), not during the song
+	IO_Data chr_file = IO_Read(chr_path);
+	u8 *chr_byte = (u8*)chr_file;
+	CharFileHeader *header = (CharFileHeader*)chr_byte;
+	CharFile *file = (CharFile*)(chr_byte + sizeof(CharFileHeader));
+
+	IO_Data arc_main = IO_Read(file->archive_path);
+	IO_Data *arc_ptr = Mem_Alloc(sizeof(IO_Data) * header->texture_paths_size);
+
+	char *paths = (char*)(chr_byte + sizeof(CharFile) + sizeof(CharFileHeader));
+	IO_Data *ptr = arc_ptr;
+	for (; *paths != NULL; paths += 12)
+		*ptr++ = Archive_Find(arc_main, paths);
+
+	this->v_chr[n] = chr_file;
+	this->v_arc[n] = arc_main;
+	this->v_arcptr[n] = arc_ptr;
+	return this->v_count++;
+}
+
+void Character_SetVariant(Character *character, u8 variant)
+{
+	CharacterData *this = (CharacterData*)character;
+	if (character == NULL || variant >= this->v_count || variant == this->v_cur)
+		return;
+
+	this->v_cur = variant;
+
+	u8 *chr_byte = (u8*)this->v_chr[variant];
+	character->file_header = (CharFileHeader*)chr_byte;
+	character->file = (CharFile*)(chr_byte + sizeof(CharFileHeader));
+
+	this->char_frames = (CharFrame*)(chr_byte + character->file_header->frame_address);
+	this->char_animations = (Animation*)(chr_byte + character->file_header->animation_address);
+	this->arc_ptr = this->v_arcptr[variant];
+
+	//Character information (flags stay the same: the player/opponent role doesn't change)
+	character->health_i = character->file->health_i;
+	character->health_b = character->file->health_b;
+	character->scale = character->file->scale;
+	character->focus_x = character->file->focus_x;
+	character->focus_y = character->file->focus_y;
+	character->focus_zoom = character->file->focus_zoom;
+
+	//Restart the animation state with the new animations and force the art to be reloaded
+	Animatable_Init(&character->animatable, this->char_animations);
+	character->set_anim(character, CharAnim_Idle);
+	this->tex_id = this->frame = 0xFF;
+}
+
+void Character_SetHidden(Character *character, boolean hidden)
+{
+	if (character != NULL)
+		((CharacterData*)character)->hidden = hidden;
 }

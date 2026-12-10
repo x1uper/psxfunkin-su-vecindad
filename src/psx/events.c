@@ -16,6 +16,18 @@ static Events event_speed;
 #define EVENTS_TICK_DIVISOR 60
 #define EVENTS_POS_END 0xFFFF
 
+//Character slots: 0 = opponent (dad), 1 = player (bf), 2 = girlfriend
+static Character *Events_GetSlot(u16 slot)
+{
+	switch (slot)
+	{
+		case 0: return stage.opponent;
+		case 1: return stage.player;
+		case 2: return stage.gf;
+		default: return NULL;
+	}
+}
+
 static void Events_GetValues(Event* event)
 {
 	//Update variables based on found event flags
@@ -39,6 +51,33 @@ static void Events_GetValues(Event* event)
 				stage.character_bump += event->value1;
 				stage.bump += event->value2;
 			}
+			break;
+		}
+		case EVENTS_FLAG_CHARACTER:
+		{
+			//Swap to a character variant that was preloaded with the stage (no disc access)
+			Character *character = Events_GetSlot(event->value1);
+			if (character != NULL)
+				Character_SetVariant(character, (u8)event->value2);
+			break;
+		}
+		case EVENTS_FLAG_VISIBLE:
+		{
+			Character *character = Events_GetSlot(event->value1);
+			if (character != NULL)
+				Character_SetHidden(character, event->value2 == 0);
+			break;
+		}
+		case EVENTS_FLAG_SCENE:
+		{
+			stage.event_scene = (u8)event->value1;
+			break;
+		}
+		case EVENTS_FLAG_ICON:
+		{
+			Character *character = Events_GetSlot(event->value1);
+			if (character != NULL)
+				character->health_i = (u8)event->value2;
 			break;
 		}
 		default: //No updates to perform
@@ -83,4 +122,7 @@ void Events_Load(void)
 	//Scroll Speed
 	event_speed.value1 = FIXED_UNIT;
 	event_speed.value2 = 0;
+
+	//Stage scene (stage specific, changed by events)
+	stage.event_scene = 0;
 }

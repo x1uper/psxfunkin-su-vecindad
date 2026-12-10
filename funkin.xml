@@ -62,6 +62,14 @@
 				<file name = "1.4n.cht" type = "data" source = "iso/data/songs/tutorial/tutorial.cht"/>
 				<file name = "1.4h.cht" type = "data" source = "iso/data/songs/tutorial/tutorial-hard.cht"/>
 			</dir>
+			<!-- Week2 assets (El Chavo del 8) -->
+			<dir name = "week2">
+				<file name = "back.arc" type = "data" source = "iso/images/stages/vecindad/back.arc"/>
+				
+				<file name = "2.1e.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+				<file name = "2.1n.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+			</dir>
 			<!-- Character assets -->
 			<dir name = "char">
 				<!-- Boyfriend assets -->
@@ -77,6 +85,34 @@
 				<file name = "gf.chr" type = "data" source = "iso/data/characters/gf.chr"/>
 				<file name = "gf.arc" type = "data" source = "iso/images/characters/gf/main.arc"/>
 				<file name = "speaker.tim" type = "data" source = "iso/images/characters/speaker.tim"/>
+
+				<!-- chavo -->
+				<file name = "chavo.chr" type = "data" source = "iso/data/characters/chavo.chr"/>
+				<file name = "chavo.arc" type = "data" source = "iso/images/characters/chavo/main.arc"/>
+
+				<!-- luigi -->
+				<file name = "luigi.chr" type = "data" source = "iso/data/characters/luigi.chr"/>
+				<file name = "luigi.arc" type = "data" source = "iso/images/characters/luigi/main.arc"/>
+
+				<!-- chavo2 -->
+				<file name = "chavo2.chr" type = "data" source = "iso/data/characters/chavo2.chr"/>
+				<file name = "chavo2.arc" type = "data" source = "iso/images/characters/chavo2/main.arc"/>
+
+				<!-- toma -->
+				<file name = "toma.chr" type = "data" source = "iso/data/characters/toma.chr"/>
+				<file name = "toma.arc" type = "data" source = "iso/images/characters/toma/main.arc"/>
+
+				<!-- scared -->
+				<file name = "scared.chr" type = "data" source = "iso/data/characters/scared.chr"/>
+				<file name = "scared.arc" type = "data" source = "iso/images/characters/scared/main.arc"/>
+
+				<!-- quico -->
+				<file name = "quico.chr" type = "data" source = "iso/data/characters/quico.chr"/>
+				<file name = "quico.arc" type = "data" source = "iso/images/characters/quico/main.arc"/>
+
+				<!-- mami -->
+				<file name = "mami.chr" type = "data" source = "iso/data/characters/mami.chr"/>
+				<file name = "mami.arc" type = "data" source = "iso/images/characters/mami/main.arc"/>
 			</dir>
 
 			<!-- Sounds effects -->
@@ -108,6 +144,7 @@
 				<file name = "week1_2.mus" type = "xa" source = "iso/songs/fresh/fresh.mus"/>
 				<file name = "week1_3.mus" type = "xa" source = "iso/songs/dadbattle/dadbattle.mus"/>
 				<file name = "week1_4.mus" type = "xa" source = "iso/songs/tutorial/tutorial.mus"/>
+				<file name = "week2_1.mus" type = "xa" source = "iso/songs/suvecindad/suvecindad.mus"/>
 			</dir>
 			
 			<!-- Dummy sectors -->

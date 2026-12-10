@@ -44,6 +44,7 @@ typedef enum
 	StageId_Fresh,
 	StageId_DadBattle,
 	StageId_Tutorial,
+	StageId_SuVecindad,
 	
 	StageId_Max
 } StageId;
@@ -101,6 +102,9 @@ typedef struct
 	
 	StageId next_stage;
 	u8 next_load;
+
+	//Character variants loaded with the stage: [0] = opponent, [1] = player, [2] = girlfriend
+	const char *variants[3][3];
 } StageDef;
 
 //Stage state
@@ -261,6 +265,8 @@ typedef struct
 	} state;
 	
 	u8 note_swap;
+
+	u8 event_scene; //Stage scene selected by events (stage specific)
 	
 	//Object lists
 	ObjectList objlist_splash, objlist_fg, objlist_bg;

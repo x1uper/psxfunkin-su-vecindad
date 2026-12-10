@@ -108,4 +108,9 @@ void Character_PerformIdle(Character *this, boolean is_animatable_done, u8 step_
 
 Character *CharacterData_New(Character* character, const char* chr_path, fixed_t x, fixed_t y);
 
+//Character variants: extra .chr/.arc sets loaded together with the character (so they can be swapped mid-song without disc access)
+u8 Character_AddVariant(Character *this, const char *chr_path); //Returns the variant index (0 is the original)
+void Character_SetVariant(Character *this, u8 variant);
+void Character_SetHidden(Character *this, boolean hidden);
+
 #endif

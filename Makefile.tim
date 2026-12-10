@@ -12,6 +12,14 @@ all: \
 	iso/images/characters/gf/main.arc \
 	iso/images/characters/speaker.tim \
 	iso/images/stages/week1/back.arc \
+	iso/images/stages/vecindad/back.arc \
+	iso/images/characters/chavo/main.arc \
+	iso/images/characters/luigi/main.arc \
+	iso/images/characters/chavo2/main.arc \
+	iso/images/characters/toma/main.arc \
+	iso/images/characters/scared/main.arc \
+	iso/images/characters/quico/main.arc \
+	iso/images/characters/mami/main.arc \
 
 iso/%.tim: iso/%.png
 	tools/funkintimpak/funkintimpak $@ $<
@@ -33,6 +41,16 @@ iso/images/characters/gf/main.arc: iso/images/characters/gf/gf0.tim iso/images/c
 
 # Week 1
 iso/images/stages/week1/back.arc: iso/images/stages/week1/back0.tim iso/images/stages/week1/back1.tim
+
+# El Chavo del 8 (Su Vecindad)
+iso/images/stages/vecindad/back.arc: iso/images/stages/vecindad/back0.tim iso/images/stages/vecindad/back1.tim
+iso/images/characters/chavo/main.arc: iso/images/characters/chavo/chavo0.tim iso/images/characters/chavo/chavo1.tim iso/images/characters/chavo/chavo2.tim
+iso/images/characters/luigi/main.arc: iso/images/characters/luigi/luigi0.tim iso/images/characters/luigi/luigi1.tim
+iso/images/characters/chavo2/main.arc: iso/images/characters/chavo2/chavo20.tim iso/images/characters/chavo2/chavo21.tim iso/images/characters/chavo2/chavo22.tim
+iso/images/characters/toma/main.arc: iso/images/characters/toma/toma0.tim iso/images/characters/toma/toma1.tim
+iso/images/characters/scared/main.arc: iso/images/characters/scared/scared0.tim iso/images/characters/scared/scared1.tim
+iso/images/characters/quico/main.arc: iso/images/characters/quico/quico0.tim iso/images/characters/quico/quico1.tim
+iso/images/characters/mami/main.arc: iso/images/characters/mami/mami0.tim iso/images/characters/mami/mami1.tim
 
 clean:
 	echo "Cleaning .arc and .tim files:"

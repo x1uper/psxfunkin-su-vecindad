@@ -5,6 +5,7 @@
  *Psych Engine Event Reader By IgorSou3000
 */
 
+#include <cctype>
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -32,6 +33,10 @@ using json = nlohmann::json;
 #define EVENTS_FLAG_SPEED     (1 << 2)
 #define EVENTS_FLAG_GF        (1 << 3)
 #define EVENTS_FLAG_CAMZOOM   (1 << 4)
+#define EVENTS_FLAG_CHARACTER (1 << 5) // Change Character (value1 = slot, value2 = variant)
+#define EVENTS_FLAG_VISIBLE   (1 << 6) // Set character visibility (value1 = slot, value2 = 0/1)
+#define EVENTS_FLAG_SCENE     (1 << 7) // Stage scene (XD event, value1 = scene)
+#define EVENTS_FLAG_ICON      (1 << 8) // Change health icon (value1 = slot, value2 = icon)
 #define EVENTS_FLAG_PLAYED    (1 << 15)
 
 // Structure to represent a section
@@ -84,9 +89,98 @@ void WriteLong(std::ostream &out, uint32_t word)
     out.put(word >> 24);
 }
 
+
+// Character slots used by the engine: 0 = dad/opponent, 1 = bf/player, 2 = gf
+static std::string Lower(std::string s)
+{
+    for (auto &c : s) c = (char)std::tolower((unsigned char)c);
+    return s;
+}
+
+static int Events_Slot(const std::string &raw)
+{
+    std::string s = Lower(raw);
+    if (s == "dad" || s == "opponent" || s == "1") return 0;
+    if (s == "bf" || s == "boyfriend" || s == "0") return 1;
+    if (s == "gf" || s == "girlfriend" || s == "2") return 2;
+    return -1;
+}
+
+// Extra events that don't use the fixed-point value format. Returns true if the event was handled.
+static bool Events_ReadExtra(json& i, Event& base, std::vector<Event>& out)
+{
+    std::string name = i[0];
+    std::string v1 = i[1];
+    std::string v2 = i[2];
+
+    auto push = [&](uint16_t flag, uint16_t a, uint16_t b)
+    {
+        Event e = base;
+        e.event = flag;
+        e.value1 = a;
+        e.value2 = b;
+        out.push_back(e);
+    };
+
+    if (name == "Change Character")
+    {
+        // character name -> (variant index inside its slot, health icon or -1)
+        struct { const char *n; int variant; int icon; } table[] = {
+            {"chavo", 0, 3}, {"chavo2", 1, -1}, {"chavoq", 0, 5}, {"chavotoma", 2, -1},
+            {"bf-luigi", 0, -1}, {"bf-asustado", 1, -1},
+            {"quico", 0, -1}, {"quicomami", 1, -1}, {"quicodown", 1, -1},
+        };
+        int slot = Events_Slot(v1);
+        std::string c = Lower(v2);
+        for (auto &t : table)
+        {
+            if (c == t.n)
+            {
+                if (slot >= 0)
+                {
+                    push(EVENTS_FLAG_CHARACTER, (uint16_t)slot, (uint16_t)t.variant);
+                    if (t.icon >= 0)
+                        push(EVENTS_FLAG_ICON, (uint16_t)slot, (uint16_t)t.icon);
+                    std::cout << "Found event!: Change Character " << v1 << " -> " << v2 << '\n';
+                }
+                return true;
+            }
+        }
+        std::cerr << "Unknown character in Change Character event: " << v2 << '\n';
+        return true;
+    }
+
+    if (name == "Set Property")
+    {
+        size_t dot = v1.find(".visible");
+        if (dot != std::string::npos)
+        {
+            int slot = Events_Slot(v1.substr(0, dot));
+            if (slot >= 0)
+            {
+                push(EVENTS_FLAG_VISIBLE, (uint16_t)slot, (Lower(v2) == "true") ? 1 : 0);
+                std::cout << "Found event!: Set Property " << v1 << '\n';
+            }
+        }
+        return true; // other properties are ignored
+    }
+
+    if (name == "XD")
+    {
+        push(EVENTS_FLAG_SCENE, (uint16_t)(std::stoi(v1) - 1), 0);
+        std::cout << "Found event!: XD " << v1 << '\n';
+        return true;
+    }
+
+    return false;
+}
+
 // Function to read events from the input json and populate the event_target vector
 void Events_Read(json& i, Event& event_src, std::vector<Event>& event_target)
 {
+    if (Events_ReadExtra(i, event_src, event_target))
+        return;
+
     if (i[0] == "Change Scroll Speed")
 		event_src.event |= EVENTS_FLAG_SPEED;
 
@@ -167,6 +261,11 @@ int main(int argc, char *argv[])
 	double milli_base = 0;
 	uint16_t step_base = 0;
 
+	// BPM segments (start time, start step, step length) so events can be placed correctly after BPM changes
+	struct BpmSeg { double milli_base; uint16_t step_base; double step_crochet; };
+	std::vector<BpmSeg> bpm_segs;
+	bpm_segs.push_back({0.0, 0, step_crochet});
+
     std::vector<Section> sections;
     std::vector<Note> notes;
     std::vector<Event> events;
@@ -192,6 +291,7 @@ int main(int argc, char *argv[])
 			crochet = (60.0 / bpm) * 1000.0;
 			step_crochet = crochet / 4;
 			
+			bpm_segs.push_back({milli_base, step_base, step_crochet});
 			std::cout << "chg bpm: " << bpm << " step_crochet: " << step_crochet << " milli_base: " << milli_base << " step_base: " << step_base << std::endl;
 		}
 		new_section.end = (section_end += 16) * 12; // (uint16_t)i["lengthInSteps"]) * 12; //I had to do this for compatibility
@@ -268,7 +368,12 @@ int main(int argc, char *argv[])
 			//Push main event
 			Event new_event;
 
-			new_event.pos = (step_base * 12) + PosRound(((double)i[0] - milli_base) * 12.0, step_crochet);
+			// Find the BPM segment this event belongs to
+			BpmSeg seg = bpm_segs[0];
+			for (auto &sg : bpm_segs)
+				if (sg.milli_base <= (double)i[0])
+					seg = sg;
+			new_event.pos = (seg.step_base * 12) + PosRound(((double)i[0] - seg.milli_base) * 12.0, seg.step_crochet);
 			//Newer psych engine events version
 			Events_Read(j, new_event, events);
 		}

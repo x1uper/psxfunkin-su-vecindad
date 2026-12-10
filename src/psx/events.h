@@ -16,6 +16,10 @@
 #define EVENTS_FLAG_SPEED     (1 << 2) //Change Scroll Speed
 #define EVENTS_FLAG_GF        (1 << 3) //Set GF Speed
 #define EVENTS_FLAG_CAMZOOM   (1 << 4) //Add Camera Zoom
+#define EVENTS_FLAG_CHARACTER (1 << 5) //Change Character (value1 = slot, value2 = variant)
+#define EVENTS_FLAG_VISIBLE   (1 << 6) //Set character visibility (value1 = slot, value2 = 0/1)
+#define EVENTS_FLAG_SCENE     (1 << 7) //Stage scene (value1 = scene)
+#define EVENTS_FLAG_ICON      (1 << 8) //Change health icon (value1 = slot, value2 = icon)
 
 #define EVENTS_FLAG_PLAYED    (1 << 15) //Event has been already played
 

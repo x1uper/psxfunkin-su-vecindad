@@ -303,13 +303,15 @@ Character *CharacterData_New(Character* character, const char* chr_path, fixed_t
 	character->focus_y = character->file->focus_y;
 	character->focus_zoom = character->file->focus_zoom;
 	
-	//Load art
+	//Load art. Stop at texture_paths_size: the next bytes are frames, and a
+	//frame whose first texture index is not 0 does not start with a NUL, so
+	//scanning until a zero byte walks into the frames and Archive_Find crashes.
 	this->arc_main = IO_Read(character->file->archive_path);
 
 	char* paths = (char*)(chr_byte + sizeof(CharFile) + sizeof(CharFileHeader));
 
 	IO_Data *arc_ptr = this->arc_ptr;
-	for (; *paths != NULL; paths += 12)
+	for (u32 i = 0; i < character->file_header->texture_paths_size; i++, paths += 12)
 		*arc_ptr++ = Archive_Find(this->arc_main, paths);
 	
 	//Initialize render state
@@ -350,7 +352,7 @@ u8 Character_AddVariant(Character *character, const char *chr_path)
 
 	char *paths = (char*)(chr_byte + sizeof(CharFile) + sizeof(CharFileHeader));
 	IO_Data *ptr = arc_ptr;
-	for (; *paths != NULL; paths += 12)
+	for (u32 i = 0; i < header->texture_paths_size; i++, paths += 12)
 		*ptr++ = Archive_Find(arc_main, paths);
 
 	this->v_chr[n] = chr_file;

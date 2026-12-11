@@ -9,4 +9,4 @@
 #include "psx/stage.h"
 
 //Stage functions
-StageBack *Back_Vecindad_New();
+StageBack *Back_Vecindad_New(void);

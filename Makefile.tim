@@ -12,14 +12,20 @@ all: \
 	iso/images/characters/gf/main.arc \
 	iso/images/characters/speaker.tim \
 	iso/images/stages/week1/back.arc \
+	iso/images/stages/ftbb/back.arc \
+	iso/images/characters/bfbb/main.arc \
+	iso/images/characters/cocoro/main.arc \
+	iso/images/stages/tubbyland/back.arc \
+	iso/images/characters/tinky/main.arc \
+	iso/images/characters/guardian/main.arc \
 	iso/images/stages/vecindad/back.arc \
 	iso/images/characters/chavo/main.arc \
-	iso/images/characters/luigi/main.arc \
 	iso/images/characters/chavo2/main.arc \
+	iso/images/characters/asustado/main.arc \
 	iso/images/characters/toma/main.arc \
-	iso/images/characters/scared/main.arc \
 	iso/images/characters/quico/main.arc \
-	iso/images/characters/mami/main.arc \
+	iso/images/characters/luigi/main.arc \
+
 
 iso/%.tim: iso/%.png
 	tools/funkintimpak/funkintimpak $@ $<
@@ -42,15 +48,41 @@ iso/images/characters/gf/main.arc: iso/images/characters/gf/gf0.tim iso/images/c
 # Week 1
 iso/images/stages/week1/back.arc: iso/images/stages/week1/back0.tim iso/images/stages/week1/back1.tim
 
+# Tubbyland (Nocturnal Protocol)
+iso/images/stages/tubbyland/back.arc: iso/images/stages/tubbyland/back0.tim
+
+# Tinky
+iso/images/characters/tinky/main.arc: iso/images/characters/tinky/tinky0.tim iso/images/characters/tinky/tinky1.tim iso/images/characters/tinky/tinky2.tim
+
+# Guardian (nombres <= 12 chars: el arc de PSX trunca si no)
+iso/images/characters/guardian/main.arc: iso/images/characters/guardian/guard0.tim iso/images/characters/guardian/guard1.tim iso/images/characters/guardian/guard2.tim
+
+iso/images/characters/guardian/guard0.tim: iso/images/characters/guardian/guardian0.png
+	tools/funkintimpak/funkintimpak $@ $<
+
+iso/images/characters/guardian/guard1.tim: iso/images/characters/guardian/guardian1.png
+	tools/funkintimpak/funkintimpak $@ $<
+
+iso/images/characters/guardian/guard2.tim: iso/images/characters/guardian/guardian2.png
+	tools/funkintimpak/funkintimpak $@ $<
+
+# FTBB
+iso/images/stages/ftbb/back.arc: iso/images/stages/ftbb/back0.tim
+
+# BFBB
+iso/images/characters/bfbb/main.arc: iso/images/characters/bfbb/bfbb0.tim iso/images/characters/bfbb/bfbb1.tim iso/images/characters/bfbb/bfbb2.tim iso/images/characters/bfbb/bfbb3.tim iso/images/characters/bfbb/bfbb4.tim
+
+# Cocoro
+iso/images/characters/cocoro/main.arc: iso/images/characters/cocoro/cocoro0.tim iso/images/characters/cocoro/cocoro1.tim iso/images/characters/cocoro/cocoro2.tim iso/images/characters/cocoro/cocoro3.tim
+
 # El Chavo del 8 (Su Vecindad)
 iso/images/stages/vecindad/back.arc: iso/images/stages/vecindad/back0.tim iso/images/stages/vecindad/back1.tim
 iso/images/characters/chavo/main.arc: iso/images/characters/chavo/chavo0.tim iso/images/characters/chavo/chavo1.tim iso/images/characters/chavo/chavo2.tim
+iso/images/characters/chavo2/main.arc: $(addprefix iso/images/characters/chavo2/c2p,$(addsuffix .tim,0 1 2 3 4 5 6 7 8))
 iso/images/characters/luigi/main.arc: iso/images/characters/luigi/luigi0.tim iso/images/characters/luigi/luigi1.tim
-iso/images/characters/chavo2/main.arc: iso/images/characters/chavo2/chavo20.tim iso/images/characters/chavo2/chavo21.tim iso/images/characters/chavo2/chavo22.tim
-iso/images/characters/toma/main.arc: iso/images/characters/toma/toma0.tim iso/images/characters/toma/toma1.tim
-iso/images/characters/scared/main.arc: iso/images/characters/scared/scared0.tim iso/images/characters/scared/scared1.tim
-iso/images/characters/quico/main.arc: iso/images/characters/quico/quico0.tim iso/images/characters/quico/quico1.tim
-iso/images/characters/mami/main.arc: iso/images/characters/mami/mami0.tim iso/images/characters/mami/mami1.tim
+iso/images/characters/asustado/main.arc: $(addprefix iso/images/characters/asustado/asu,$(addsuffix .tim,0 1 2 3))
+iso/images/characters/toma/main.arc: $(addprefix iso/images/characters/toma/tom,$(addsuffix .tim,0 1 2 3))
+iso/images/characters/quico/main.arc: $(addprefix iso/images/characters/quico/qui,$(addsuffix .tim,0 1 2))
 
 clean:
 	echo "Cleaning .arc and .tim files:"

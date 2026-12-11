@@ -45,31 +45,46 @@
 				<!-- Background art -->
 				<file name = "back.arc" type = "data" source = "iso/images/stages/week1/back.arc"/>
 				
-				<file name = "1.1e.cht" type = "data" source = "iso/data/songs/bopeebo/bopeebo-easy.cht"/>
-				<file name = "1.1n.cht" type = "data" source = "iso/data/songs/bopeebo/bopeebo.cht"/>
-				<file name = "1.1h.cht" type = "data" source = "iso/data/songs/bopeebo/bopeebo-hard.cht"/>
-
-				<file name = "1.2e.cht" type = "data" source = "iso/data/songs/fresh/fresh-easy.cht"/>
-				<file name = "1.2n.cht" type = "data" source = "iso/data/songs/fresh/fresh.cht"/>
-				<file name = "1.2h.cht" type = "data" source = "iso/data/songs/fresh/fresh-hard.cht"/>
-				<file name = "1.2event.cht" type = "data" source = "iso/data/songs/fresh/events.cht"/>
-
-				<file name = "1.3e.cht" type = "data" source = "iso/data/songs/dadbattle/dadbattle-easy.cht"/>
-				<file name = "1.3n.cht" type = "data" source = "iso/data/songs/dadbattle/dadbattle.cht"/>
-				<file name = "1.3h.cht" type = "data" source = "iso/data/songs/dadbattle/dadbattle-hard.cht"/>
-			
-				<file name = "1.4e.cht" type = "data" source = "iso/data/songs/tutorial/tutorial-easy.cht"/>
-				<file name = "1.4n.cht" type = "data" source = "iso/data/songs/tutorial/tutorial.cht"/>
-				<file name = "1.4h.cht" type = "data" source = "iso/data/songs/tutorial/tutorial-hard.cht"/>
+				<file name = "1.1e.cht" type = "data" source = "iso/data/songs/silly-billy/silly-billy.cht"/>
+				<file name = "1.1n.cht" type = "data" source = "iso/data/songs/silly-billy/silly-billy.cht"/>
+				<file name = "1.1h.cht" type = "data" source = "iso/data/songs/silly-billy/silly-billy.cht"/>
 			</dir>
-			<!-- Week2 assets (El Chavo del 8) -->
+
+			<!-- Week2 assets (Nocturnal Protocol) -->
 			<dir name = "week2">
+				<file name = "back.arc" type = "data" source = "iso/images/stages/tubbyland/back.arc"/>
+				
+				<file name = "2.1e.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+				<file name = "2.1n.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/nocturnal-protocol/nocturnal-protocol.cht"/>
+			</dir>
+
+			<!-- Week3 assets (FTBB) -->
+			<dir name = "week3">
+				<file name = "back.arc" type = "data" source = "iso/images/stages/ftbb/back.arc"/>
+				
+				<file name = "3.1e.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				<file name = "3.1n.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				<file name = "3.1h.cht" type = "data" source = "iso/data/songs/amarre/amarre.cht"/>
+				
+				<file name = "3.2e.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
+				<file name = "3.2n.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
+				<file name = "3.2h.cht" type = "data" source = "iso/data/songs/palmas/palmas.cht"/>
+				
+				<file name = "3.3e.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+				<file name = "3.3n.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+				<file name = "3.3h.cht" type = "data" source = "iso/data/songs/celoso/celoso.cht"/>
+			</dir>
+
+			<!-- Week4 assets (El Chavo del 8) -->
+			<dir name = "week4">
 				<file name = "back.arc" type = "data" source = "iso/images/stages/vecindad/back.arc"/>
 				
-				<file name = "2.1e.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
-				<file name = "2.1n.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
-				<file name = "2.1h.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+				<file name = "4.1e.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+				<file name = "4.1n.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
+				<file name = "4.1h.cht" type = "data" source = "iso/data/songs/suvecindad/suvecindad.cht"/>
 			</dir>
+
 			<!-- Character assets -->
 			<dir name = "char">
 				<!-- Boyfriend assets -->
@@ -86,33 +101,39 @@
 				<file name = "gf.arc" type = "data" source = "iso/images/characters/gf/main.arc"/>
 				<file name = "speaker.tim" type = "data" source = "iso/images/characters/speaker.tim"/>
 
-				<!-- chavo -->
+				<!-- Tinky assets -->
+				<file name = "tinky.chr" type = "data" source = "iso/data/characters/tinky.chr"/>
+				<file name = "tinky.arc" type = "data" source = "iso/images/characters/tinky/main.arc"/>
+
+				<!-- Guardian assets -->
+				<file name = "guardian.chr" type = "data" source = "iso/data/characters/guardian.chr"/>
+				<file name = "guardian.arc" type = "data" source = "iso/images/characters/guardian/main.arc"/>
+				<!-- BFBB assets -->
+				<file name = "bfbb.chr" type = "data" source = "iso/data/characters/bfbb.chr"/>
+				<file name = "bfbb.arc" type = "data" source = "iso/images/characters/bfbb/main.arc"/>
+
+				<!-- Cocoro assets -->
+				<file name = "cocoro.chr" type = "data" source = "iso/data/characters/cocoro.chr"/>
+				<file name = "cocoro.arc" type = "data" source = "iso/images/characters/cocoro/main.arc"/>
+
+				<!-- Chavo assets -->
 				<file name = "chavo.chr" type = "data" source = "iso/data/characters/chavo.chr"/>
 				<file name = "chavo.arc" type = "data" source = "iso/images/characters/chavo/main.arc"/>
-
-				<!-- luigi -->
-				<file name = "luigi.chr" type = "data" source = "iso/data/characters/luigi.chr"/>
-				<file name = "luigi.arc" type = "data" source = "iso/images/characters/luigi/main.arc"/>
-
-				<!-- chavo2 -->
 				<file name = "chavo2.chr" type = "data" source = "iso/data/characters/chavo2.chr"/>
 				<file name = "chavo2.arc" type = "data" source = "iso/images/characters/chavo2/main.arc"/>
 
-				<!-- toma -->
+				<!-- Chavo Toma, BF Asustado, Quico and GF (El Chavo del 8) -->
 				<file name = "toma.chr" type = "data" source = "iso/data/characters/toma.chr"/>
 				<file name = "toma.arc" type = "data" source = "iso/images/characters/toma/main.arc"/>
-
-				<!-- scared -->
-				<file name = "scared.chr" type = "data" source = "iso/data/characters/scared.chr"/>
-				<file name = "scared.arc" type = "data" source = "iso/images/characters/scared/main.arc"/>
-
-				<!-- quico -->
+				<file name = "asustado.chr" type = "data" source = "iso/data/characters/asustado.chr"/>
+				<file name = "asustado.arc" type = "data" source = "iso/images/characters/asustado/main.arc"/>
 				<file name = "quico.chr" type = "data" source = "iso/data/characters/quico.chr"/>
 				<file name = "quico.arc" type = "data" source = "iso/images/characters/quico/main.arc"/>
+				<file name = "gfchavo.chr" type = "data" source = "iso/data/characters/gfchavo.chr"/>
 
-				<!-- mami -->
-				<file name = "mami.chr" type = "data" source = "iso/data/characters/mami.chr"/>
-				<file name = "mami.arc" type = "data" source = "iso/images/characters/mami/main.arc"/>
+				<!-- BF Luigi assets -->
+				<file name = "luigi.chr" type = "data" source = "iso/data/characters/luigi.chr"/>
+				<file name = "luigi.arc" type = "data" source = "iso/images/characters/luigi/main.arc"/>
 			</dir>
 
 			<!-- Sounds effects -->
@@ -131,20 +152,20 @@
 
 			<!-- Videos -->
 			<dir name = "str">
-				<!-- Week7 -->
-				<file name = "ugh.str" type = "str" source = "iso/videos/ughCutscene.str"/>
+				<!-- Silly Billy -->
+				<file name = "intro.str" type = "str" source = "iso/videos/intro.str"/>
+				<file name = "myway.str" type = "str" source = "iso/videos/MY-WAY.str"/>
 			</dir>
 
 			<!-- Songs -->
 			<dir name = "songs">
-				<file name = "freaky.mus" type = "xa" source = "iso/songs/freakyMenu/freakyMenu.mus"/>
-				<file name = "gameover.mus" type = "xa" source = "iso/songs/gameover/gameover.mus"/>
-
-				<file name = "week1_1.mus" type = "xa" source = "iso/songs/bopeebo/bopeebo.mus"/>
-				<file name = "week1_2.mus" type = "xa" source = "iso/songs/fresh/fresh.mus"/>
-				<file name = "week1_3.mus" type = "xa" source = "iso/songs/dadbattle/dadbattle.mus"/>
-				<file name = "week1_4.mus" type = "xa" source = "iso/songs/tutorial/tutorial.mus"/>
-				<file name = "week2_1.mus" type = "xa" source = "iso/songs/suvecindad/suvecindad.mus"/>
+				<file name = "menu.mus" type = "xa" source = "iso/songs/menu.mus"/>
+				<file name = "week1a.mus" type = "xa" source = "iso/songs/week1a.mus"/>
+				<file name = "week2a.mus" type = "xa" source = "iso/songs/week2a.mus"/>
+				<file name = "week3a.mus" type = "xa" source = "iso/songs/week3a.mus"/>
+				<file name = "week3b.mus" type = "xa" source = "iso/songs/week3b.mus"/>
+				<file name = "week3c.mus" type = "xa" source = "iso/songs/week3c.mus"/>
+				<file name = "week4a.mus" type = "xa" source = "iso/songs/week4a.mus"/>
 			</dir>
 			
 			<!-- Dummy sectors -->

@@ -9,7 +9,7 @@
 		
 		//Song info
 		1, 1,
-		"\\SONGS\\WEEK1_1.MUS;1",
+		XA_Bopeebo, 0,
 		
 		StageId_Fresh, STAGE_LOAD_FLAG
 	},
@@ -24,7 +24,7 @@
 		
 		//Song info
 		1, 2,
-		"\\SONGS\\WEEK1_2.MUS;1",
+		XA_Fresh, 2,
 		
 		StageId_DadBattle, STAGE_LOAD_FLAG
 	},
@@ -39,7 +39,7 @@
 		
 		//Song info
 		1, 3,
-		"\\SONGS\\WEEK1_3.MUS;1",
+		XA_Dadbattle, 0,
 		
 		StageId_DadBattle, 0
 	},
@@ -54,29 +54,82 @@
 		
 		//Song info
 		1, 4,
-		"\\SONGS\\WEEK1_4.MUS;1",
+		XA_Tutorial, 2,
 		
 		StageId_Tutorial, 0
+	},
+	{ //StageId_Nocturnal
+		//Characters
+		{"\\CHAR\\GUARDIAN.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\TINKY.CHR;1",    FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                        FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Tubbyland_New,
+		
+		//Song info
+		2, 1,
+		XA_Nocturnal, 0,
+		
+		StageId_Nocturnal, 0
+	},
+	{ //StageId_Amarre
+		//Characters
+		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Ftbb_New,
+		
+		//Song info
+		3, 1,
+		XA_Amarre, 0,
+		
+		StageId_Palmas, 0
+	},
+	{ //StageId_Palmas
+		//Characters
+		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Ftbb_New,
+		
+		//Song info
+		3, 2,
+		XA_Palmas, 0,
+		
+		StageId_Celoso, 0
+	},
+	{ //StageId_Celoso
+		//Characters
+		{"\\CHAR\\BFBB.CHR;1",   FIXED_DEC(75,1),   FIXED_DEC(100,1)},
+		{"\\CHAR\\COCORO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
+		
+		//Stage background
+		Back_Ftbb_New,
+		
+		//Song info
+		3, 3,
+		XA_Celoso, 0,
+		
+		StageId_Celoso, 0
 	},
 	{ //StageId_SuVecindad
 		//Characters
 		{"\\CHAR\\LUIGI.CHR;1", FIXED_DEC(75,1),   FIXED_DEC(100,1)},
 		{"\\CHAR\\CHAVO.CHR;1", FIXED_DEC(-105,1), FIXED_DEC(100,1)},
-		{"\\CHAR\\QUICO.CHR;1", FIXED_DEC(-205,1), FIXED_DEC(100,1)},
+		{NULL,                      FIXED_DEC(0,1),    FIXED_DEC(-10,1)},
 		
 		//Stage background
 		Back_Vecindad_New,
 		
 		//Song info
-		2, 1,
-		"\\SONGS\\WEEK2_1.MUS;1",
+		4, 1,
+		XA_SuVecindad, 0,
 		
-		StageId_SuVecindad, 0,
-		
-		//Character variants (loaded with the stage, swapped by Change Character events)
-		{
-			{"\\CHAR\\CHAVO2.CHR;1", "\\CHAR\\TOMA.CHR;1", NULL},  //Opponent: Chavo2, Chavo Toma
-			{"\\CHAR\\SCARED.CHR;1", NULL, NULL},               //Player: BF Asustado
-			{"\\CHAR\\MAMI.CHR;1", NULL, NULL},                 //Girlfriend: Quico Mami
-		}
+		StageId_SuVecindad, 0
 	},

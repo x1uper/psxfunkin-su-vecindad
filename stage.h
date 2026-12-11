@@ -44,8 +44,13 @@ typedef enum
 	StageId_Fresh,
 	StageId_DadBattle,
 	StageId_Tutorial,
-	StageId_SuVecindad,
+	StageId_Nocturnal,
 	
+	StageId_Amarre,
+	StageId_Palmas,
+	StageId_Celoso,
+	
+	StageId_SuVecindad,
 	StageId_Max
 } StageId;
 
@@ -98,13 +103,11 @@ typedef struct
 	
 	//Song info	
 	u8 week, week_song;
-	const char* song_path;
+	XA_Track track;
+	u8 channel;
 	
 	StageId next_stage;
 	u8 next_load;
-
-	//Character variants loaded with the stage: [0] = opponent, [1] = player, [2] = girlfriend
-	const char *variants[3][3];
 } StageDef;
 
 //Stage state
@@ -177,7 +180,7 @@ typedef struct
 	//Variables that you want save
 	struct
 	{
-		boolean ghost, middlescroll, downscroll, healthdrain, interrupt_sync, showtimer, botplay, canbump, splash, debug_mode;
+		boolean ghost, middlescroll, downscroll, healthdrain, showtimer, botplay, canbump, splash, debug_mode;
 
 		u32 savescore[StageId_Max][StageDiff_Max];	
 	}save;
@@ -200,8 +203,8 @@ typedef struct
 	FontData font_cdr, font_bold;
 
 	//Sound Effects
-	sound_t introsound[4];
-	sound_t sounds[6];
+	SFX introsound[4];
+	SFX sounds[6];
 	
 	//Stage data
 	const StageDef *stage_def;
@@ -214,6 +217,15 @@ typedef struct
 	fixed_t speed, previous_speed;
 	fixed_t step_crochet, step_time;
 	fixed_t early_safe, late_safe, early_sus_safe, late_sus_safe;
+	boolean has_countdown;
+	boolean movie_is_playing;
+
+	fixed_t movie_pos;
+	fixed_t audio_last_pos_before_movie;
+	fixed_t audio_start_pos;
+
+	//STR Lbas
+	CdlFILE str_intro_lba, str_myway_lba;
 	
 	//Stage state
 	boolean story;
@@ -265,8 +277,6 @@ typedef struct
 	} state;
 	
 	u8 note_swap;
-
-	u8 event_scene; //Stage scene selected by events (stage specific)
 	
 	//Object lists
 	ObjectList objlist_splash, objlist_fg, objlist_bg;
@@ -284,3 +294,8 @@ void Stage_LoadScr(StageId id, StageDiff difficulty, boolean story);
 void Stage_UnloadChart(Chart* chart);
 void Stage_Unload(void);
 void Stage_Tick(void);
+
+//Mod stage backgrounds
+#include "stages/tubbyland.h"
+#include "stages/ftbb.h"
+#include "stages/vecindad.h"
